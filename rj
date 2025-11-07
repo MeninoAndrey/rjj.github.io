@@ -1,0 +1,37 @@
+import tkinter as tk
+
+mensagem = "MAS O RIO É DESCENDO RAPAZ.\nASS [GABY RJ]"
+
+root = tk.Tk()
+root.title("Mensagem")
+root.configure(bg="black")
+root.attributes("-fullscreen", True)
+
+label = tk.Label(
+    root,
+    text="",
+    font=("Consolas", 36, "bold"),
+    fg="white",
+    bg="black",
+    justify="center"
+)
+label.pack(expand=True)
+root.bind("<Escape>", lambda e: root.destroy())
+
+def digitar_texto(i=0):
+    if i < len(mensagem):
+        label.config(text=mensagem[:i+1])
+        root.after(100, digitar_texto, i+1)
+    else:
+        piscar_cursor()
+
+def piscar_cursor():
+    atual = label.cget("text")
+    if atual.endswith("_"):
+        label.config(text=atual[:-1])
+    else:
+        label.config(text=atual + "_")
+    root.after(500, piscar_cursor)
+
+digitar_texto()
+root.mainloop()
